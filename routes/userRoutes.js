@@ -13,7 +13,6 @@ const {
   authorize,
   authorizeOwnership,
 } = require("../middleware/auth");
-const { validateObjectId } = require("../middleware/validation");
 
 /**
  * @swagger
@@ -141,7 +140,7 @@ router.get("/role/:role", authenticate, getUsersByRole);
  *       404:
  *         description: User not found
  */
-router.get("/:id", authenticate, validateObjectId, authorizeOwnership, getUser);
+router.get("/:id", authenticate, authorizeOwnership, getUser);
 
 /**
  * @swagger
@@ -189,7 +188,7 @@ router.get("/:id", authenticate, validateObjectId, authorizeOwnership, getUser);
 router.put(
   "/:id",
   authenticate,
-  validateObjectId,
+
   authorizeOwnership,
   updateUser
 );
@@ -223,7 +222,7 @@ router.delete(
   "/:id",
   authenticate,
   authorize("admin"),
-  validateObjectId,
+
   deleteUser
 );
 
@@ -256,7 +255,7 @@ router.patch(
   "/:id/toggle-status",
   authenticate,
   authorize("admin"),
-  validateObjectId,
+
   toggleUserStatus
 );
 

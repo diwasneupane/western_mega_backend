@@ -59,6 +59,14 @@ userSchema.virtual("fullName").get(function () {
   return `${this.firstName} ${this.lastName}`;
 });
 
+// Virtual populate for profile - this establishes the relationship
+userSchema.virtual("profile", {
+  ref: "Profile",
+  localField: "_id",
+  foreignField: "user",
+  justOne: true, // Since it's a one-to-one relationship
+});
+
 // Index for better query performance
 userSchema.index({ email: 1, username: 1 });
 userSchema.index({ role: 1 });

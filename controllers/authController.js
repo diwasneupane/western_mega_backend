@@ -103,12 +103,21 @@ const login = async (req, res, next) => {
   }
 };
 
-// Get current user
+// Get current user - FIXED VERSION
 const getMe = async (req, res, next) => {
   try {
+    // Method 1: Using virtual populate (if you added the virtual to User model)
     const user = await User.findById(req.user._id)
-      .populate("profile", "-user")
+      .populate("profile")
       .select("-password");
+
+    // Alternative Method 2: Manual query if virtual populate doesn't work
+    // const user = await User.findById(req.user._id).select("-password");
+    // const profile = await Profile.findOne({ user: req.user._id });
+    //
+    // if (user && profile) {
+    //   user.profile = profile;
+    // }
 
     if (!user) {
       return res.status(404).json(formatResponse(false, "User not found"));
@@ -118,6 +127,37 @@ const getMe = async (req, res, next) => {
       formatResponse(true, "User profile retrieved successfully", { user })
     );
   } catch (error) {
+    console.error("getMe error:", error);
+    next(error);
+  }
+};
+
+// Alternative getMe implementation using manual queries
+const getMeAlternative = async (req, res, next) => {
+  try {
+    // Get user without populate
+    const user = await User.findById(req.user._id).select("-password");
+
+    if (!user) {
+      return res.status(404).json(formatResponse(false, "User not found"));
+    }
+
+    // Get profile separately
+    const profile = await Profile.findOne({ user: req.user._id });
+
+    // Combine the data
+    const userData = user.toObject();
+    if (profile) {
+      userData.profile = profile.toObject();
+    }
+
+    res.json(
+      formatResponse(true, "User profile retrieved successfully", {
+        user: userData,
+      })
+    );
+  } catch (error) {
+    console.error("getMe error:", error);
     next(error);
   }
 };
@@ -164,6 +204,7 @@ module.exports = {
   register,
   login,
   getMe,
+  getMeAlternative, // Use this if populate still doesn't work
   updatePassword,
   logout,
 };

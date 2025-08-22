@@ -12,10 +12,7 @@ const {
   calculateGPA,
 } = require("../controllers/resultController");
 const { authenticate, authorize } = require("../middleware/auth");
-const {
-  validateResult,
-  validateObjectId,
-} = require("../middleware/validation");
+const { validateResult } = require("../middleware/validation");
 
 /**
  * @swagger
@@ -223,7 +220,7 @@ router.post(
 router.get(
   "/student/:studentId",
   authenticate,
-  validateObjectId,
+
   getResultsByStudent
 );
 
@@ -268,7 +265,7 @@ router.get(
   "/course/:courseId",
   authenticate,
   authorize("admin", "teacher"),
-  validateObjectId,
+
   getResultsByCourse
 );
 
@@ -327,7 +324,7 @@ router.get(
 router.get(
   "/student/:studentId/gpa",
   authenticate,
-  validateObjectId,
+
   calculateGPA
 );
 
@@ -354,7 +351,7 @@ router.get(
  *       404:
  *         description: Result not found
  */
-router.get("/:id", authenticate, validateObjectId, getResult);
+router.get("/:id", authenticate, getResult);
 
 /**
  * @swagger
@@ -408,7 +405,7 @@ router.put(
   "/:id",
   authenticate,
   authorize("admin", "teacher"),
-  validateObjectId,
+
   updateResult
 );
 
@@ -439,7 +436,7 @@ router.delete(
   "/:id",
   authenticate,
   authorize("admin", "teacher"),
-  validateObjectId,
+
   deleteResult
 );
 
@@ -496,7 +493,7 @@ router.post(
   "/:id/assessments",
   authenticate,
   authorize("admin", "teacher"),
-  validateObjectId,
+
   addAssessment
 );
 

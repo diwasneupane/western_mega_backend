@@ -15,10 +15,7 @@ const {
   authorizeOwnership,
 } = require("../middleware/auth");
 const { uploadSingle, uploadFields } = require("../middleware/upload");
-const {
-  validateProfile,
-  validateObjectId,
-} = require("../middleware/validation");
+const { validateProfile } = require("../middleware/validation");
 
 /**
  * @swagger
@@ -93,7 +90,7 @@ router.get("/", authenticate, authorize("admin", "teacher"), getAllProfiles);
 router.get(
   "/:id",
   authenticate,
-  validateObjectId,
+
   authorizeOwnership,
   getProfile
 );
@@ -179,7 +176,7 @@ router.get(
 router.put(
   "/:id",
   authenticate,
-  validateObjectId,
+
   authorizeOwnership,
   validateProfile,
   updateProfile
@@ -222,7 +219,7 @@ router.put(
 router.post(
   "/:id/avatar",
   authenticate,
-  validateObjectId,
+
   authorizeOwnership,
   uploadSingle("avatar"),
   uploadAvatar
@@ -254,7 +251,7 @@ router.post(
 router.delete(
   "/:id/avatar",
   authenticate,
-  validateObjectId,
+
   authorizeOwnership,
   removeAvatar
 );
@@ -302,7 +299,7 @@ router.delete(
 router.post(
   "/:id/documents",
   authenticate,
-  validateObjectId,
+
   authorizeOwnership,
   uploadSingle("document"),
   uploadDocument

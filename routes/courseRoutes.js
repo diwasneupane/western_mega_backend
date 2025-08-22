@@ -12,10 +12,7 @@ const {
   getEnrolledCourses,
 } = require("../controllers/courseController");
 const { authenticate, authorize } = require("../middleware/auth");
-const {
-  validateCourse,
-  validateObjectId,
-} = require("../middleware/validation");
+const { validateCourse } = require("../middleware/validation");
 
 /**
  * @swagger
@@ -98,7 +95,7 @@ const {
  *                     pages:
  *                       type: integer
  */
-router.get("/", authenticate, getCourses);
+router.get("/", getCourses);
 
 /**
  * @swagger
@@ -222,7 +219,7 @@ router.post(
 router.get(
   "/teacher/:teacherId",
   authenticate,
-  validateObjectId,
+
   getCoursesByTeacher
 );
 
@@ -266,7 +263,7 @@ router.get(
 router.get(
   "/student/:studentId/enrolled",
   authenticate,
-  validateObjectId,
+
   getEnrolledCourses
 );
 
@@ -291,7 +288,7 @@ router.get(
  *       404:
  *         description: Course not found
  */
-router.get("/:id", authenticate, validateObjectId, getCourse);
+router.get("/:id", authenticate, getCourse);
 
 /**
  * @swagger
@@ -328,7 +325,7 @@ router.put(
   "/:id",
   authenticate,
   authorize("admin", "teacher"),
-  validateObjectId,
+
   validateCourse,
   updateCourse
 );
@@ -360,7 +357,7 @@ router.delete(
   "/:id",
   authenticate,
   authorize("admin", "teacher"),
-  validateObjectId,
+
   deleteCourse
 );
 
@@ -403,7 +400,7 @@ router.post(
   "/:id/enroll",
   authenticate,
   authorize("admin", "teacher"),
-  validateObjectId,
+
   enrollStudent
 );
 
